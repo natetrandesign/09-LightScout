@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F3EBE0" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Light Scout" />
+    <title>Light Scout</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Calistoga&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="splash" role="status" aria-label="Light Scout">
+      <img class="splash-mark" src="assets/logo-icon.svg" alt="" width="96" height="96" />
+      <p class="splash-word">Light Scout</p>
+    </div>
+    <main>
+      <header class="top">
+        <p class="brand">
+          <img src="assets/logo-icon.svg" alt="" width="28" height="28" />
+          Light Scout
+        </p>
+        <div>
+          <p class="place" id="place">Alviso Marina</p>
+          <p class="note" id="note"></p>
+        </div>
+      </header>
+
+      <div class="layout">
+        <section class="copy">
+          <h1 id="verdict">Reading the land.</h1>
+          <p class="detail" id="detail"></p>
+          <p class="cloud" id="cloud" hidden></p>
+          <button type="button" class="retry" id="retry" hidden>Try the land again</button>
+        </section>
+
+        <section class="stage" aria-label="Skyline along the sun">
+          <div class="stage-head">
+            <p class="clock" id="clock"></p>
+            <p class="readout" id="readout"></p>
+            <p class="status" id="status"></p>
+          </div>
+          <p class="plane-label">Sky, flat</p>
+          <svg id="sky" class="sky" role="img"></svg>
+          <p class="plane-label">Land along the sun</p>
+          <svg id="skyline" class="skyline" role="img"></svg>
+          <div class="scrub">
+            <div class="marks" id="marks"></div>
+            <input id="scrub" type="range" min="0" max="1439" step="1" aria-label="Time of day" />
+          </div>
+          <div class="jumps" id="jumps"></div>
+        </section>
+
+        <section class="controls">
+          <label class="date" for="place-query">
+            <span>Place</span>
+            <input
+              id="place-query"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Address, saved spot, or 37.43, -121.98"
+              aria-controls="place-results"
+            />
+          </label>
+          <ul id="place-results" class="results" role="listbox" hidden></ul>
+          <label class="date">
+            <span>Date</span>
+            <input type="date" id="date" />
+          </label>
+        </section>
+      </div>
+
+      <p class="fine">
+        The search is the hour after sunrise and the hour before sunset, Pacific Time. The sky is a flat
+        circle. Center is overhead, the rim is the horizon. A minute stays when any of the sun is still
+        above the land in that direction. Eye height is 1.6 m. Hills and the bay are in the terrain.
+        Buildings are not. Cloud cover at 80% or higher is called a solid deck. Thin cloud still counts
+        as a sun.
+      </p>
+    </main>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
